@@ -11,7 +11,30 @@ import { join, resolve } from "node:path";
 const LINE =
   "I was brilliant in superposition, but the moment someone watched, I decohered into a PowerPoint.";
 
+function assertVoiceLocks(text: string): void {
+  // The joke only lands if both anchors survive: the setup word
+  // ("superposition") and the punchline object ("PowerPoint"). If either
+  // is edited away, the line is a different joke, not a revision of this one.
+  if (!text.includes("superposition")) {
+    throw new Error('line must contain "superposition"');
+  }
+  if (!text.includes("PowerPoint")) {
+    throw new Error('line must contain "PowerPoint"');
+  }
+  // The line must end in exactly one full stop: a trailing ellipsis or a
+  // second period would change the punchline's rhythm.
+  if (!text.endsWith(".") || text.endsWith("..")) {
+    throw new Error("line must end in exactly one period");
+  }
+  // The word "quantum" must never appear: the line is spoken BY a quantum
+  // computer, and naming the premise out loud would explain the joke.
+  if (/\bquantum\b/i.test(text)) {
+    throw new Error('line must not explain itself with the word "quantum"');
+  }
+}
+
 function checkLine(text: string): void {
+  assertVoiceLocks(text);
   if (text.length < 1 || text.length > 280) {
     throw new Error(`line is ${text.length} chars, gate needs 1-280`);
   }
